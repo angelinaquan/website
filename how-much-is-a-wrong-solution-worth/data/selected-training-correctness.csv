@@ -1,0 +1,17 @@
+task,teacher,n_candidates,correct_selected,selected_total,percent_correct,bank_path
+gsm8k,allenai_Olmo-3-7B-Instruct,1,7078,7473,94.71430483072393,output/gsm8k/allenai_Olmo-3-7B-Instruct_gsm8k_n1_seed47639/gsm8k_train_generated.jsonl
+gsm8k,allenai_Olmo-3-7B-Instruct,4,7266,7473,97.2300281011642,output/gsm8k/allenai_Olmo-3-7B-Instruct_gsm8k_n4_seed47639/gsm8k_train_generated.jsonl
+gsm8k,allenai_Olmo-3-7B-Instruct,8,7320,7473,97.95262946607788,output/gsm8k/allenai_Olmo-3-7B-Instruct_gsm8k_n8_seed47639/gsm8k_train_generated.jsonl
+gsm8k,allenai_Olmo-3-7B-Instruct,16,7339,7473,98.20687809447344,output/gsm8k/allenai_Olmo-3-7B-Instruct_gsm8k_n16_seed47639/gsm8k_train_generated.jsonl
+gsm8k,Qwen_Qwen3-1.7B,1,6482,7473,86.73892680315804,output/gsm8k/Qwen_Qwen3-1.7B_gsm8k_n1_seed47639/gsm8k_train_generated.jsonl
+gsm8k,Qwen_Qwen3-1.7B,4,7035,7473,94.13890004014452,output/gsm8k/Qwen_Qwen3-1.7B_gsm8k_n4_seed47639/gsm8k_train_generated.jsonl
+gsm8k,Qwen_Qwen3-1.7B,8,7156,7473,95.75806235782149,output/gsm8k/Qwen_Qwen3-1.7B_gsm8k_n8_seed47639/gsm8k_train_generated.jsonl
+gsm8k,Qwen_Qwen3-1.7B,16,7240,7473,96.882108925465,output/gsm8k/Qwen_Qwen3-1.7B_gsm8k_n16_seed47639/gsm8k_train_generated.jsonl
+toolalpaca,allenai_Olmo-3-7B-Instruct,1,9,4255,0.21151586368977673,output/toolalpaca/gen_allenai_Olmo-3-7B-Instruct_n1_seed47639/toolalpaca_train_generated.jsonl
+toolalpaca,allenai_Olmo-3-7B-Instruct,4,43,4255,1.0105757931844888,output/toolalpaca/gen_allenai_Olmo-3-7B-Instruct_n4_seed47639/toolalpaca_train_generated.jsonl
+toolalpaca,allenai_Olmo-3-7B-Instruct,8,80,4255,1.8801410105757932,output/toolalpaca/gen_allenai_Olmo-3-7B-Instruct_n8_seed47639/toolalpaca_train_generated.jsonl
+toolalpaca,allenai_Olmo-3-7B-Instruct,16,166,4255,3.9012925969447707,output/toolalpaca/gen_allenai_Olmo-3-7B-Instruct_n16_seed47639/toolalpaca_train_generated.jsonl
+toolalpaca,Qwen_Qwen3-1.7B,1,193,4255,4.5358401880141015,output/toolalpaca/gen_Qwen_Qwen3-1.7B_n1_seed47639/toolalpaca_train_generated.jsonl
+toolalpaca,Qwen_Qwen3-1.7B,4,646,4255,15.18213866039953,output/toolalpaca/gen_Qwen_Qwen3-1.7B_n4_seed47639/toolalpaca_train_generated.jsonl
+toolalpaca,Qwen_Qwen3-1.7B,8,1078,4255,25.334900117508813,output/toolalpaca/gen_Qwen_Qwen3-1.7B_n8_seed47639/toolalpaca_train_generated.jsonl
+toolalpaca,Qwen_Qwen3-1.7B,16,1587,4255,37.2972972972973,output/toolalpaca/gen_Qwen_Qwen3-1.7B_n16_seed47639/toolalpaca_train_generated.jsonl

@@ -1,0 +1,3 @@
+selector,wrong_accuracy_pct,correct_accuracy_pct,paired_seeds
+uniform,55.35,56.87,8
+min_ppl,69.75,69.88,8
