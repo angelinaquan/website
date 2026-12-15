@@ -20,6 +20,15 @@
     table { border-collapse: collapse; width: 100%; }
     th, td { border-bottom: 1px solid #ddd; padding: 8px 6px; text-align: right; font-variant-numeric: tabular-nums; }
     th:first-child, td:first-child { text-align: left; }
+    caption { text-align: left; padding-bottom: 8px; }
+    .selection-pair { margin: 24px 0; }
+    .selection-pair figure { margin: 0; }
+    .cohort-panel { background: #f6f7f8; padding: 14px; margin-top: 16px; }
+    .cohort-panel p { margin-bottom: 0; }
+    @media (min-width: 800px) {
+      .selection-pair { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 16px; }
+      .cohort-panel { margin: 0; }
+    }
     details { margin: 16px 0; }
     summary { cursor: pointer; font-weight: bold; }
   </style>
@@ -40,19 +49,42 @@
 <p>On ToolAlpaca, one try on 2,000 requests gave the student a 60% pass rate, even though at most nine training answers passed the checker. Four tries on 500 requests gave 16%. At a budget of 8,000, four tries won, 59% to 53%.</p><figure><img src="figures/toolalpaca_compute_budget.png" alt="Original OLMo ToolAlpaca compute-budget sweep at best-of-1, 4, 8 and 16."><figcaption><b>Figure 2. ToolAlpaca.</b> GPT-4o-mini graded the simulated test requests. <a href="https://docs.google.com/presentation/d/1eKZdpSsumn1bxN6sbNJxjSBUEPLRv2kIbxwrioDUGik/edit">Source slides</a></figcaption></figure>
 <p>A separate judge graded the test, and the student may already have known how to solve some requests. We needed a direct test of what wrong answers teach.</p>
 <h2>What’s useful in a wrong answer?</h2>
-<p>Insurance covers $225 of Tim’s $300 doctor’s bill. One teacher solution got that part right, then charged Tim the $225. Adding his $60 vet bill gave $285. Tim actually owes $75 + $60 = $135. A student reading the wrong solution still sees how to work out the reimbursement.</p>
 <p>On GSM8K, we replaced one in five correct solutions with the teacher’s first try on the same question. Qwen’s test accuracy rose from 51% to 65%. Some first tries were correct, so this alone couldn’t tell us what the wrong ones were worth. <a href="https://docs.google.com/presentation/d/1eKZdpSsumn1bxN6sbNJxjSBUEPLRv2kIbxwrioDUGik/edit#slide=id.g3db2aaec0ba_0_13">Same-question replacement experiment</a></p>
-<p>Even among correct answers, the choice mattered. Given four tries on GSM8K, picking the answer Qwen found least predictable gave 81% student accuracy. Picking the most predictable gave 66%. On ToolAlpaca, more tries also changed the format: 74% of answers included “Action:” at 16 tries, up from 27% at one. <a href="https://docs.google.com/presentation/d/1eKZdpSsumn1bxN6sbNJxjSBUEPLRv2kIbxwrioDUGik/edit#slide=id.g396d0f4efa9_0_272">Structural analysis</a> · <a href="https://docs.google.com/presentation/d/1eKZdpSsumn1bxN6sbNJxjSBUEPLRv2kIbxwrioDUGik/edit#slide=id.g3db2aaec0ba_0_36">Correct-only selection experiment</a></p>
-<h2>Same questions, wrong or correct solutions</h2>
-<p>We generated 64 answers per GSM8K question. For 2,864 questions, the teacher got at least one right and one wrong. We trained copies of Qwen3-1.7B-Base on those same questions, one with wrong solutions and one with correct solutions. Both took the same 1,319-question test.</p>
-<p>Within each group, we either picked an answer at random or chose the one the base model found most predictable (lowest perplexity).</p><figure><img src="figures/01-selection.png" alt="Wrong and correct students scored 55.35 and 56.87 percent with uniform draws, and 69.75 and 69.88 percent with lowest perplexity."><figcaption><b>Figure 3.</b> Test accuracy by selection method, averaged over eight paired runs. <a href="data/01-selection.csv">Figure data</a></figcaption></figure>
+<p>Insurance covers $225 of Tim’s $300 doctor’s bill. One teacher solution got that part right, then charged Tim the $225. Adding his $60 vet bill gave $285. Tim actually owes $75 + $60 = $135. A student reading the wrong solution still sees how to work out the reimbursement.</p>
+<figure>
+  <div class="table-wrap"><table>
+    <caption><b>Historical runs · Qwen3-1.7B on GSM8K</b><br>Student test accuracy on held-out questions</caption>
+    <thead><tr><th>Teacher tries per question</th><th>Matched questions</th><th>Wrong<br>Lowest perplexity</th><th>Correct<br>Lowest perplexity</th><th>Correct<br>Highest perplexity</th></tr></thead>
+    <tbody>
+      <tr><td>4</td><td>1,190</td><td><b>61.33%</b></td><td>44.66%</td><td>40.94%</td></tr>
+      <tr><td>16</td><td>2,112</td><td>73.09%</td><td><b>76.27%</b></td><td>45.49%</td></tr>
+      <tr><td>64</td><td>2,864</td><td><b>69.07%</b></td><td>66.03%</td><td>43.67%</td></tr>
+    </tbody>
+  </table></div>
+  <figcaption><b>Figure 3.</b> Within each row, all three students trained on the same questions. Lowest perplexity picks the solution the base model finds easiest to predict. The questions change across rows, so the rows alone can’t tell us what extra tries buy.</figcaption>
+</figure>
+<p>At 16 tries, start with the most predictable correct solutions. Switching to the most predictable wrong ones cost <b>3.18 points</b>. Keeping the answers correct but choosing the least predictable ones cost <b>30.78 points</b>.</p>
+<h2>Does the result hold across training runs?</h2>
+<p>Wrong solutions came out ahead at 4 and 64 tries, but correct ones led at 16. To see how much the result varied across training runs, we fixed the questions and solutions from the 64-try bank. For 2,864 questions, the teacher got at least one right and one wrong. We trained copies of Qwen3-1.7B-Base on those same questions, one with wrong solutions and one with correct solutions. Both took the same 1,319-question test.</p>
+<p>Within each group, we either picked an answer at random or chose the one the base model found most predictable (lowest perplexity).</p><div class="selection-pair"><figure><img src="figures/01-selection.png" alt="Wrong and correct students scored 55.35 and 56.87 percent with uniform draws, and 69.75 and 69.88 percent with lowest perplexity."><figcaption><b>Figure 4.</b> Test accuracy by selection method, averaged over eight paired runs. <a href="data/01-selection.csv">Figure data</a></figcaption></figure>
+<aside class="cohort-panel">
+  <div class="table-wrap"><table>
+    <caption><b>Which correct answer wins?</b><br>Qwen test accuracy at 16 tries</caption>
+    <thead><tr><th>Training questions</th><th>Lowest perplexity</th><th>Highest perplexity</th></tr></thead>
+    <tbody>
+      <tr><td>Any correct answer (7,240)</td><td>58.91%</td><td><b>75.06%</b></td></tr>
+      <tr><td>Both correct and wrong (2,112)</td><td><b>76.27%</b></td><td>45.49%</td></tr>
+    </tbody>
+  </table></div>
+  <p>The least predictable correct answer also won in the earlier four-try experiment (81% vs. 66%). At 16 tries, the ranking flips when we require a wrong answer too. That rule changes both which questions we train on and how many, so we can’t pin the flip on difficulty alone. <a href="https://docs.google.com/presentation/d/1eKZdpSsumn1bxN6sbNJxjSBUEPLRv2kIbxwrioDUGik/edit#slide=id.g3db2aaec0ba_0_36">Correct-only selection experiment</a></p>
+</aside></div>
 <p>Picking the most predictable wrong solution raised accuracy from 55% to 70%. Correct solutions also reached 70%. Results varied widely across the eight runs, so we repeated the comparison.</p>
-<p>Over 64 fresh paired runs with the selected answers held fixed, wrong solutions won by <b>5.98 percentage points</b> on average (95% interval, 3.21 to 8.75).</p><figure><img src="figures/02-replication.png" alt="Sorted paired accuracy differences range from about minus 21 to plus 32 percentage points. Forty-nine of 64 favor wrong solutions."><figcaption><b>Figure 4.</b> Each bar is one pair of runs. Positive values favor wrong solutions. Resampling both runs and test questions gives a 95% interval of 3.10 to 8.91 points. <a href="data/02-replication.csv">Figure data</a></figcaption></figure>
+<p>Over 64 fresh paired runs with the selected answers held fixed, wrong solutions won by <b>5.98 percentage points</b> on average (95% interval, 3.21 to 8.75).</p><figure><img src="figures/02-replication.png" alt="Sorted paired accuracy differences range from about minus 21 to plus 32 percentage points. Forty-nine of 64 favor wrong solutions."><figcaption><b>Figure 5.</b> Each bar is one pair of runs. Positive values favor wrong solutions. Resampling both runs and test questions gives a 95% interval of 3.10 to 8.91 points. <a href="data/02-replication.csv">Figure data</a></figcaption></figure>
 <h2>How many wrong solutions were enough?</h2>
-<p>Across eight runs, the student scored 56% with 1,432 correct solutions. It scored 24% with 358 wrong solutions and 69% with 716. Half as many wrong solutions beat the target.</p><figure><img src="figures/03-exchange-rate.png" alt="GSM8K coverage curves at 358, 716, 1,432 and 2,864 prompts. The interpolated wrong curve crosses the 1,432-correct target near 616 prompts."><figcaption><b>Figure 5.</b> The hollow circle estimates where the wrong-answer curve crosses 56%. All runs used three epochs, so larger sets got more training steps. <a href="data/03-exchange-rate.csv">Figure data</a></figcaption></figure>
+<p>Across eight runs, the student scored 56% with 1,432 correct solutions. It scored 24% with 358 wrong solutions and 69% with 716. Half as many wrong solutions beat the target.</p><figure><img src="figures/03-exchange-rate.png" alt="GSM8K coverage curves at 358, 716, 1,432 and 2,864 prompts. The interpolated wrong curve crosses the 1,432-correct target near 616 prompts."><figcaption><b>Figure 6.</b> The hollow circle estimates where the wrong-answer curve crosses 56%. All runs used three epochs, so larger sets got more training steps. <a href="data/03-exchange-rate.csv">Figure data</a></figcaption></figure>
 <p>The estimated crossing was 616 examples, but the curve dipped again. Only 1,316 of 2,000 resamples gave a single crossing. These counts exclude the cost of generating and scoring the answers.</p>
 <h2>Does it work for other students?</h2>
-<p>Qwen3.5-2B scored 79.6% before training. On the same 1,432 questions, correct solutions raised its score to 80.8%. Wrong solutions dropped it to 75.5%.</p><figure><img src="figures/04-students.png" alt="At half coverage, wrong SFT improves Qwen3-1.7B and Olmicro over their bases but reduces Qwen3.5-2B accuracy."><figcaption><b>Figure 6.</b> The two Qwen models saw the same examples. Olmicro saw 664 questions answered by a different teacher. Each trained model’s bar averages eight test scores. <a href="data/04-students.csv">Figure data</a></figcaption></figure>
+<p>Qwen3.5-2B scored 79.6% before training. On the same 1,432 questions, correct solutions raised its score to 80.8%. Wrong solutions dropped it to 75.5%.</p><figure><img src="figures/04-students.png" alt="At half coverage, wrong SFT improves Qwen3-1.7B and Olmicro over their bases but reduces Qwen3.5-2B accuracy."><figcaption><b>Figure 7.</b> The two Qwen models saw the same examples. Olmicro saw 664 questions answered by a different teacher. Each trained model’s bar averages eight test scores. <a href="data/04-students.csv">Figure data</a></figcaption></figure>
 <p>Olmicro scored 72.6% before training, 84.4% after training on wrong solutions, and 85.4% after training on correct ones.</p>
 <p>The task mattered too. On MATH, both sets helped Qwen3-1.7B-Base. On ToolAlpaca’s real-API test, only correct solutions beat its starting score. This test used a different student, test set, and grader from Figure 2.</p><div class="table-wrap"><table><thead><tr><th>Benchmark</th><th>Train prompts</th><th>Base</th><th>Wrong SFT</th><th>Correct SFT</th><th>Gap (pp)</th></tr></thead><tbody><tr><td>GSM8K</td><td>2,864</td><td>8.64%</td><td>69.12%</td><td>60.38%</td><td>+8.75</td></tr><tr><td>MATH</td><td>1,186</td><td>21.22%</td><td>53.62%</td><td>55.40%</td><td>−1.78</td></tr><tr><td>ToolAlpaca</td><td>161</td><td>0.47%</td><td>0.29%</td><td>7.54%</td><td>−7.24</td></tr></tbody></table></div>
 <p class="note">Eight paired runs per task, using the most predictable answer in each group and stopping at the end of the model’s turn. <a href="data/cross-task.csv">Paired estimates and intervals</a></p>
