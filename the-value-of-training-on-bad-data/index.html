@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Angelina Quan, Shobhita Sundaram, Phillip Isola">
-  <title>The Value of Training on Bad Data — Angelina Quan</title>
+  <title>The Value of SFT on Bad Data — Angelina Quan</title>
   <link rel="icon" href="../images/angelina-quan.jpeg" type="image/jpeg">
   <link rel="stylesheet" href="../stylesheet.css">
   <style>
@@ -36,11 +36,12 @@
 <body>
 <main>
   <header>
-    <h1 class="name">The Value of Training on Bad Data</h1>
+    <h1 class="name">The Value of SFT on Bad Data</h1>
     <p>Angelina Quan, Shobhita Sundaram, Phillip Isola</p>
     <p><a href="https://angelinaquan.com/">← Back to home</a></p>
   </header>
-<p>We study how to choose examples for fine-tuning. A teacher model writes several solutions to a training question. On GSM8K, a set of grade-school math problems, a checker marks each solution right or wrong by its final answer. The student learns to reproduce the whole selected solution, including the steps before that answer.</p>
+<p>To build reasoning data for supervised fine-tuning (SFT), the DeepSeek-R1 team generated several answers per question and kept only the correct ones (<a href="https://arxiv.org/html/2501.12948v1#S2.SS3.SSS3">DeepSeek-AI, 2025</a>). With a fixed generation budget, every extra attempt at one question leaves one fewer attempt for another. Does a student learn more from correct solutions to fewer questions, or from seeing more questions even when some solutions are wrong?</p>
+<p>On GSM8K, a set of grade-school math problems, we grade each teacher solution by its final answer. The student trains on the whole solution, so even when the answer is wrong, the steps leading up to it can still be useful.</p>
 <h2>How many solutions should the teacher generate per question?</h2>
 <p>We start with the full set of training prompts: 7,473 math questions on GSM8K and 4,255 tool-use requests on ToolAlpaca. For each prompt, the teacher generates one, four, eight, or sixteen candidate answers. We keep one answer per prompt and count how often it passes the checker.</p>
 <p>Read across the Qwen row for GSM8K. With one attempt, 6,482 of the 7,473 questions had a correct answer. With four attempts per question, the selected answer was correct for 7,035 of those 7,473 questions. Both percentages use the same denominator.</p>
