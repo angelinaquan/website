@@ -40,7 +40,8 @@
     <p>Angelina Quan, Shobhita Sundaram, Phillip Isola</p>
     <p><a href="https://angelinaquan.com/">← Back to home</a></p>
   </header>
-<p>To build reasoning data for supervised fine-tuning (SFT), the DeepSeek-R1 team generated several answers per question and kept only the correct ones (<a href="https://arxiv.org/html/2501.12948v1#S2.SS3.SSS3">DeepSeek-AI, 2025</a>). With a fixed generation budget, every extra attempt at one question leaves one fewer attempt for another. Does a student learn more from correct solutions to fewer questions, or from seeing more questions even when some solutions are wrong?</p>
+<p>We may soon face two limits on scaling language models: how much compute we can afford and how much high-quality training data we can find. If we use some of that compute to generate data for supervised fine-tuning (SFT), how should we spend it? Should we generate several solutions per question to find a correct one, or cover more questions and train on some wrong solutions too?</p>
+<p>The DeepSeek-R1 team took the first approach when building its reasoning dataset. They sampled several answers per question and kept only the correct ones (<a href="https://arxiv.org/html/2501.12948v1#S2.SS3.SSS3">DeepSeek-AI, 2025</a>).</p>
 <p>On GSM8K, a set of grade-school math problems, we grade each teacher solution by its final answer. The student trains on the whole solution, so even when the answer is wrong, the steps leading up to it can still be useful.</p>
 <h2>How many solutions should the teacher generate per question?</h2>
 <p>We start with the full set of training prompts: 7,473 math questions on GSM8K and 4,255 tool-use requests on ToolAlpaca. For each prompt, the teacher generates one, four, eight, or sixteen candidate answers. We keep one answer per prompt and count how often it passes the checker.</p>
